@@ -1,13 +1,10 @@
-#+title: dotfiles-server
 #+author: conao3
 
-[[https://github.com/conao3/dotfiles-server][https://raw.githubusercontent.com/conao3/files/master/blob/headers/png/dotfiles-server.png]]
-
-[[https://github.com/conao3/dotfiles-server/blob/master/LICENSE][https://img.shields.io/github/license/conao3/dotfiles-server.svg?style=flat-square]]
-[[https://github.com/conao3/dotfiles-server/releases][https://img.shields.io/github/tag/conao3/dotfiles-server.svg?style=flat-square]]
-[[https://www.patreon.com/conao3][https://img.shields.io/badge/patreon-become%20a%20patron-orange.svg?logo=patreon&style=flat-square]]
-[[https://twitter.com/conao_3][https://img.shields.io/badge/twitter-@conao__3-blue.svg?logo=twitter&style=flat-square]]
-[[https://join.slack.com/t/conao3-support/shared_invite/enQtNjUzMDMxODcyMjE1LTA4ZGRmOWYwZWE3NmE5NTkyZjk3M2JhYzU2ZmRkMzdiMDdlYTQ0ODMyM2ExOGY0OTkzMzZiMTNmZjJjY2I5NTM][https://img.shields.io/badge/chat-on_slack-blue.svg?logo=slack&style=flat-square]]
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="dotfiles-server: Serves my dotfiles install files at dotfiles.conao3.com" width="880"></p>
+#+html: <p align="center"><strong>Serves my dotfiles install files at dotfiles.conao3.com</strong></p>
+#+html: <p align="center"><a href="https://github.com/conao3/dotfiles-server/blob/master/LICENSE"><img src="https://img.shields.io/github/license/conao3/dotfiles-server" alt="License"></a> <a href="https://github.com/conao3/dotfiles-server/releases"><img src="https://img.shields.io/github/v/tag/conao3/dotfiles-server" alt="Latest tag"></a> <a href="https://github.com/conao3/dotfiles-server/stargazers"><img src="https://img.shields.io/github/stars/conao3/dotfiles-server?style=flat" alt="GitHub stars"></a></p>
+#+html: <p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#support">Support</a> | <a href="#license">License</a></p>
+#+html: <h1>dotfiles-server</h1>
 
 * Overview
 
@@ -56,3 +53,5 @@ https://github.com/conao3/dotfiles-server/blob/master/LICENSE
 * Author
 
 Naoya Yamashita ([[https://github.com/conao3][conao3]])
+
+Twitter: [[https://twitter.com/conao_3][@conao_3]]
