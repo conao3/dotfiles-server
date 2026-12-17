@@ -1,9 +1,16 @@
-AddDefaultCharset utf-8
-AddType "text/html" sh
+AddDefaultCharset UTF-8
+
+# Serve the installer as source text, not HTML.
+<Files "install.sh">
+    ForceType text/plain
+    <IfModule mod_headers.c>
+        Header always set X-Content-Type-Options "nosniff"
+    </IfModule>
+</Files>
 
 ErrorDocument 404 /error/404.html
 DirectoryIndex index.html index.org install.sh
 
-redirect 301 /gitignore https://raw.githubusercontent.com/conao3/dotfiles/master/.gitignore_global
-redirect 301 /dotfiles https://github.com/conao3/dotfiles
-redirect 301 /emacs https://github.com/conao3/dotfiles/tree/master/.emacs.d
+Redirect permanent /gitignore https://raw.githubusercontent.com/conao3/dotfiles/master/.gitignore_global
+Redirect permanent /dotfiles https://github.com/conao3/dotfiles
+Redirect permanent /emacs https://github.com/conao3/dotfiles/tree/master/.emacs.d

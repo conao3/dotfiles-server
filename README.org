@@ -22,6 +22,20 @@ The files in this repository are served at http://dotfiles.conao3.com/ and are u
 
 Refer to my [[https://github.com/conao3/dotfiles][dotfiles]] repository for detailed usage instructions.
 
+The installer is served as plain text. Review it before running it with
+=sh install.sh=. It requires Git and Make, clones into =$HOME/.dotfiles=,
+and refuses to run if that destination already exists. A failed clone or
+build stops the installer; it does not delete files created during the attempt.
+
+* Development
+
+Run =make check= for POSIX and Bash syntax checks, ShellCheck, and
+Python tests using mock Git and Make commands. Run =make check-apache=
+with Apache 2.4 and its alias, dir, and headers modules to parse the
+=.htaccess= directives without starting a service. On Debian and Ubuntu,
+=apache2-bin= provides the required modules. Set =APACHE= and
+=APACHE_MODULE_DIR= if your distribution installs them elsewhere.
+
 * Support
 
 ** Donations
