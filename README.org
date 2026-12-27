@@ -2,70 +2,46 @@
 
 #+html: <p align="center"><img src="docs/assets/banner.png" alt="dotfiles-server: Serves my dotfiles install files at dotfiles.conao3.com" width="880"></p>
 #+html: <p align="center"><strong>Serves my dotfiles install files at dotfiles.conao3.com</strong></p>
-#+html: <p align="center"><a href="https://github.com/conao3/dotfiles-server/blob/master/LICENSE"><img src="https://img.shields.io/github/license/conao3/dotfiles-server" alt="License"></a> <a href="https://github.com/conao3/dotfiles-server/releases"><img src="https://img.shields.io/github/v/tag/conao3/dotfiles-server" alt="Latest tag"></a> <a href="https://github.com/conao3/dotfiles-server/stargazers"><img src="https://img.shields.io/github/stars/conao3/dotfiles-server?style=flat" alt="GitHub stars"></a></p>
-#+html: <p align="center"><a href="#installation">Installation</a> | <a href="#usage">Usage</a> | <a href="#support">Support</a> | <a href="#license">License</a></p>
+#+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/dotfiles-server" alt="License"></a> <a href="https://github.com/conao3/dotfiles-server/releases"><img src="https://img.shields.io/github/v/tag/conao3/dotfiles-server" alt="Latest tag"></a> <a href="https://github.com/conao3/dotfiles-server/stargazers"><img src="https://img.shields.io/github/stars/conao3/dotfiles-server?style=flat" alt="GitHub stars"></a></p>
+#+html: <p align="center"><a href="#usage">Usage</a> | <a href="#development">Development</a> | <a href="#license">License</a></p>
 #+html: <h1>dotfiles-server</h1>
 
-* Overview
-
-This repository hosts files at http://dotfiles.conao3.com/ to simplify the installation of my dotfiles.
-
-For more details, see my [[https://github.com/conao3/dotfiles][dotfiles]] repository.
-
-* Installation
-
-No setup required. This repository is already deployed and accessible.
+Setting up a fresh machine is faster when a single stable URL delivers the bootstrap script and repository shortcuts. =dotfiles-server= hosts the POSIX =install.sh= script and Apache =.htaccess= redirect rules served at =dotfiles.conao3.com=.
 
 * Usage
 
-The files in this repository are served at http://dotfiles.conao3.com/ and are used to streamline dotfiles installation.
+Run the installer directly from =dotfiles.conao3.com= to clone =conao3/dotfiles= into =~/.dotfiles= and execute =make=:
 
-Refer to my [[https://github.com/conao3/dotfiles][dotfiles]] repository for detailed usage instructions.
+#+begin_src sh
+curl -fsSL https://dotfiles.conao3.com/install.sh | sh
+#+end_src
 
-The installer is served as plain text. Review it before running it with
-=sh install.sh=. It requires Git and Make, clones into =$HOME/.dotfiles=,
-and refuses to run if that destination already exists. A failed clone or
-build stops the installer; it does not delete files created during the attempt.
+** Redirect Endpoints
+
+The Apache =.htaccess= configuration maps short paths to their target repositories:
+
+| Path         | Target                               |
+|--------------+--------------------------------------|
+| =/install.sh= | POSIX bootstrap installer script     |
+| =/gitignore=  | Redirect to gitignore configuration  |
+| =/dotfiles=   | Redirect to =conao3/dotfiles=        |
+| =/emacs=      | Redirect to Emacs configuration repo |
 
 * Development
 
-Run =make check= for POSIX and Bash syntax checks, ShellCheck, and
-Python tests using mock Git and Make commands. Run =make check-apache=
-with Apache 2.4 and its alias, dir, and headers modules to parse the
-=.htaccess= directives without starting a service. On Debian and Ubuntu,
-=apache2-bin= provides the required modules. Set =APACHE= and
-=APACHE_MODULE_DIR= if your distribution installs them elsewhere.
+Clone the repository and run the automated checks:
 
-* Support
+#+begin_src sh
+git clone https://github.com/conao3/dotfiles-server.git
+cd dotfiles-server
+make check
+#+end_src
 
-** Donations
+Available test targets:
 
-I love open source software and am working toward making it my full-time focus.
-
-Your support helps me dedicate more time to OSS development.
-
-[[https://www.patreon.com/conao3][https://c5.patreon.com/external/logo/become_a_patron_button.png]]
-
-** Community
-
-Feedback and suggestions are always welcome.
-
-Feel free to open a GitHub issue, or join the [[https://join.slack.com/t/conao3-support/shared_invite/enQtNjUzMDMxODcyMjE1LTA4ZGRmOWYwZWE3NmE5NTkyZjk3M2JhYzU2ZmRkMzdiMDdlYTQ0ODMyM2ExOGY0OTkzMzZiMTNmZjJjY2I5NTM][Slack community]] for more casual discussions.
-
-** Contributing
-
-Contributions are welcome. Feel free to submit a pull request.
+- =make check=: runs =shellcheck= and Python unit tests against =install.sh= and server rules.
+- =make check-apache=: verifies Apache =.htaccess= redirect behavior.
 
 * License
 
-#+begin_example
-Affero General Public License Version 3 (AGPLv3)
-Copyright (c) Naoya Yamashita - https://conao3.com
-https://github.com/conao3/dotfiles-server/blob/master/LICENSE
-#+end_example
-
-* Author
-
-Naoya Yamashita ([[https://github.com/conao3][conao3]])
-
-Twitter: [[https://twitter.com/conao_3][@conao_3]]
+Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0). See [[file:LICENSE][LICENSE]] for details.
